@@ -24,6 +24,8 @@ jobs:
         run: node --test tests/image-layout.test.cjs
       - name: GPX worker regression tests
         run: node --test tests/gpx-worker.test.cjs
+      - name: Marker icon fallback regression tests
+        run: node --test tests/marker-icon-fallback.test.cjs
       - run: npm run build
       - name: Dependency audit (report only)
         run: npm audit
