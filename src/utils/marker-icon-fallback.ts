@@ -9,7 +9,7 @@ export function resolveMarkerIcon(name: string, type: string) {
         ? findIconDefinition({ prefix: "fas", iconName: name as IconName })
         : undefined;
     if (definition) return definition;
-    const key = JSON.stringify([type, name]);
+    const key = JSON.stringify([type, typeof name, name]);
     if (!warned.has(key)) {
         warned.add(key);
         console.warn("Obsidian Leaflet: invalid marker icon; using map-marker fallback", { type, iconName: name });
