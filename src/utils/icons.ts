@@ -11,6 +11,7 @@ import type {
     IconName
 } from "@fortawesome/fontawesome-svg-core";
 import { Icon } from "../types";
+import { resolveMarkerIcon } from "./marker-icon-fallback";
 
 library.add(fas);
 
@@ -105,7 +106,8 @@ export function getMarkerIcon(
         return ret;
     }
 
-    const i = icon(getIcon(marker.iconName), params);
+    const definition = resolveMarkerIcon(marker.iconName, marker.type);
+    const i = icon(definition, params);
     return {
         html: i.html[0],
         node: i.node[0]

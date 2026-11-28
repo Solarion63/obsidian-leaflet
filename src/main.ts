@@ -648,7 +648,7 @@ export default class ObsidianLeaflet extends Plugin {
             icon.layer && !this.data.defaultMarker.isImage
                 ? {
                       transform: icon.transform,
-                      mask: getIcon(this.data.defaultMarker.iconName)
+                      mask: getIcon(this.data.defaultMarker.iconName) ?? getIcon("map-marker")
                   }
                 : {};
         let node = getMarkerIcon(icon, {
